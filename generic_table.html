@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generic Table Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+
+        .table-section {
+            margin-bottom: 50px;
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-title {
+            font-size: 1.5rem;
+            color: #34495e;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #ecf0f1;
+            color: #2c3e50;
+            font-size: 1rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e3f2fd;
+            transition: background-color 0.3s ease;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generic Table Generator</h1>
+        <div id="table"></div>
+    </div>
+
+    <script>
+        var info = [
+            { name: "abc", location: "Mumbai" },
+            { name: "xyz", location: "Delhi" },
+        ];
+
+        var employee = [
+            {emp_id: 101, dept: "HR", Salary: 1000000},
+            {emp_id: 102, dept: "IT", Salary: 9000},
+            {emp_id: 103, dept: "HR", Salary: 1000000},
+            {emp_id: 104, dept: "IT", Salary: 8000},
+            {emp_id: 105, dept: "IT", Salary: 7000},
+            {emp_id: 106, dept: "IT", Salary: 6000},
+            {emp_id: 107, dept: "IT", Salary: 7000}
+        ];
+
+        function generic_table(arr, title) {
+            // Create table section wrapper
+            var sectionDiv = document.createElement("div");
+            sectionDiv.className = "table-section";
+
+            // Add title
+            var titleElement = document.createElement("h2");
+            titleElement.className = "table-title";
+            titleElement.textContent = title;
+            sectionDiv.appendChild(titleElement);
+
+            var tableTag = document.createElement("table");
+
+            // Table styling
+            tableTag.style.borderCollapse = 'collapse'; // Fixed syntax error
+
+            // Create header
+            var theadTag = document.createElement("thead");
+            var tr = document.createElement("tr");
+            var x = arr[0];
+            var y = Object.keys(x);
+            
+            y.forEach((element) => {
+                var th = document.createElement("th");
+                th.textContent = element.replace(/_/g, ' ').toUpperCase();
+                tr.appendChild(th);
+            });
+
+            theadTag.appendChild(tr);
+            tableTag.appendChild(theadTag);
+
+            // Create table body
+            var tbodyTag = document.createElement("tbody");
+            
+            arr.forEach((element) => {
+                var tr = document.createElement("tr");
+                for (const key in element) {
+                    var td = document.createElement("td");
+                    td.textContent = element[key];
+                    tr.appendChild(td);
+                }
+                tbodyTag.appendChild(tr);
+            });
+
+            tableTag.appendChild(tbodyTag);
+            sectionDiv.appendChild(tableTag);
+            document.getElementById("table").appendChild(sectionDiv);
+        }
+
+        // Generate tables with titles
+        generic_table(info, "Personal Information");
+        generic_table(employee, "Employee Data");
+    </script>
+</body>
+</html>
